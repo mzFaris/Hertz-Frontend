@@ -79,7 +79,6 @@
   margin: 0 auto;
   padding: 10px 24px;
   box-sizing: border-box;
-  border-inline: 1px solid var(--border);
 }
 
 .player-bar__track {
