@@ -2,6 +2,7 @@ import { createSignal } from 'solid-js'
 import heroImg from './assets/hero.png'
 import solidLogo from './assets/solid.svg'
 import viteLogo from './assets/vite.svg'
+import PlayerBar from './components/PlayerBar'
 import './App.css'
 
 function App() {
@@ -99,6 +100,8 @@ function App() {
 
       <div class="ticks"></div>
       <section id="spacer"></section>
+
+      <PlayerBar />
     </>
   )
 }
