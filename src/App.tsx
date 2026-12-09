@@ -1,7 +1,13 @@
 import PlayerBar from './components/PlayerBar'
+import ThemeToggle from './components/ThemeToggle'
 
 function App() {
-  return <PlayerBar />
+  return (
+    <>
+      <ThemeToggle />
+      <PlayerBar />
+    </>
+  )
 }
 
 export default App

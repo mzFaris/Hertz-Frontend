@@ -8,7 +8,9 @@ frontend: a SolidJS single-page app for listening to music.
 - [SolidJS 2](https://solidjs.com)
 - [Vite 8](https://vite.dev)
 - TypeScript
-- [Catppuccin Latte](https://catppuccin.com/palette) color tokens
+- [Catppuccin](https://catppuccin.com/palette) color tokens: Latte (light) and
+  Mocha (dark), with a persisted theme toggle that follows the OS preference
+  until you choose one
 - [devenv.sh](https://devenv.sh) for Node.js 24 and npm
 
 ## Requirements
@@ -58,6 +60,7 @@ src/
   App.tsx         Root component
   components/     Reusable UI components
   player/         Playback state and audio handling
+  theme/          Light/dark theme state and persistence
   index.css       Global styles and color tokens
 devenv.nix        Node.js and npm
 devenv.yaml/.lock Pinned devenv inputs

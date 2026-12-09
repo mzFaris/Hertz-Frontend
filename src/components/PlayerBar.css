@@ -8,7 +8,7 @@
   border-top: 1px solid var(--border);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 -8px 24px rgba(76, 79, 105, 0.08);
+  box-shadow: var(--shadow-top);
 }
 
 .player-loading-bar {
