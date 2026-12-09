@@ -12,9 +12,11 @@ dist
 dist-ssr
 *.local
 
-# Nix
+# Devenv / Nix
+.devenv*
+devenv.local.nix
+devenv.local.yaml
 .direnv
-.envrc
 result
 result-*
 

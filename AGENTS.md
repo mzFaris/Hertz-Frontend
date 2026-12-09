@@ -7,17 +7,17 @@
 - Backend, database, and storage are not chosen. Confirm stack choices with the user before scaffolding them.
 - Scope and phase order live in `../music_streaming_service_wbs.md` (outside this Git repo).
 
-## Commands (Nix)
+## Commands (devenv)
 
-Node/npm are not on `PATH`; run all JS tooling through `flake.nix`:
+Node/npm are provided by devenv.sh and are not on the host `PATH`; prefix JS
+tooling with `devenv shell --` (or enter `devenv shell` once):
 
-- Install deps: `nix develop --command npm install`
-- Dev server: `nix develop --command npm run dev`
-- Typecheck + production build: `nix develop --command npm run build` (`tsc -b && vite build`)
-- From the workspace root: `nix develop ./frontend --command npm --prefix frontend run <script>`
+- Install deps: `devenv shell -- npm install`
+- Dev server: `devenv shell -- npm run dev`
+- Typecheck + production build: `devenv shell -- npm run build` (`tsc -b && vite build`)
 - `npm run dev` skips typechecking. Run `npm run build` before claiming a change is done.
 - There are no lint, test, or format scripts yet. If you add one, document the run-one-test command here.
-- Use npm: the lockfile is `package-lock.json`. The flake also exposes pnpm, but don't introduce a second lockfile.
+- Use npm: the lockfile is `package-lock.json`. Don't introduce a second lockfile.
 
 ## TypeScript / Solid 2 gotchas
 

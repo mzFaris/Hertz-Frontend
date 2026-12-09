@@ -9,28 +9,34 @@ frontend: a SolidJS single-page app for listening to music.
 - [Vite 8](https://vite.dev)
 - TypeScript
 - [Catppuccin Latte](https://catppuccin.com/palette) color tokens
+- [devenv.sh](https://devenv.sh) for Node.js 24 and npm
 
 ## Requirements
 
-Node and npm are provided by the project's Nix flake, so Nix with flakes
-enabled is the only prerequisite.
+Nix and the `devenv` CLI are required. Install devenv once with:
+
+```bash
+nix profile install nixpkgs#devenv
+```
 
 ## Getting started
 
 ```bash
 # install dependencies
-nix develop --command npm install
+devenv shell -- npm install
 
 # start the development server
-nix develop --command npm run dev
+devenv shell -- npm run dev
 ```
 
 Open [http://localhost:5173](http://localhost:5173).
 
-From the workspace root, use the flake path instead:
+Or enter the shell once and run commands there:
 
 ```bash
-nix develop ./frontend --command npm --prefix frontend run dev
+devenv shell
+npm install
+npm run dev
 ```
 
 ## Scripts
@@ -53,6 +59,8 @@ src/
   components/     Reusable UI components
   player/         Playback state and audio handling
   index.css       Global styles and color tokens
+devenv.nix        Node.js and npm
+devenv.yaml/.lock Pinned devenv inputs
 ```
 
 ## Notes
