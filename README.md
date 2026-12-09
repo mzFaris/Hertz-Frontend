@@ -1,28 +1,75 @@
-## Usage
+# Hertz
+
+Hertz is a personal online music streaming service. This repository contains its
+frontend: a SolidJS single-page app for listening to music.
+
+## Tech stack
+
+- [SolidJS 2](https://solidjs.com)
+- [Vite 8](https://vite.dev)
+- TypeScript
+- [Catppuccin Latte](https://catppuccin.com/palette) color tokens
+
+## Requirements
+
+Node and npm are provided by the project's Nix flake, so Nix with flakes
+enabled is the only prerequisite.
+
+## Getting started
 
 ```bash
-$ npm install # or pnpm install or yarn install
+# install dependencies
+nix develop --command npm install
+
+# start the development server
+nix develop --command npm run dev
 ```
 
-### Learn more on the [Solid Website](https://solidjs.com) and come chat with us on our [Discord](https://discord.com/invite/solidjs)
+Open [http://localhost:5173](http://localhost:5173).
 
-## Available Scripts
+From the workspace root, use the flake path instead:
 
-In the project directory, you can run:
+```bash
+nix develop ./frontend --command npm --prefix frontend run dev
+```
 
-### `npm run dev`
+## Scripts
 
-Runs the app in the development mode.<br>
-Open [http://localhost:5173](http://localhost:5173) to view it in the browser.
+| Command           | Description                                                  |
+| ----------------- | ------------------------------------------------------------ |
+| `npm run dev`     | Start Vite with HMR. Does not typecheck.                     |
+| `npm run build`   | Run `tsc -b && vite build` and emit the bundle to `dist/`.   |
+| `npm run preview` | Serve the built `dist/` bundle locally.                      |
 
-### `npm run build`
+The production build also typechecks the project. There are currently no lint,
+test, or format scripts.
 
-Builds the app for production to the `dist` folder.<br>
-It correctly bundles Solid in production mode and optimizes the build for the best performance.
+## Project structure
 
-The build is minified and the filenames include the hashes.<br>
-Your app is ready to be deployed!
+```text
+src/
+  index.tsx       Application entry point
+  App.tsx         Root component
+  components/     Reusable UI components
+  player/         Playback state and audio handling
+  index.css       Global styles and color tokens
+```
+
+## Notes
+
+- Use npm; the lockfile is `package-lock.json`.
+- Playback state should live outside page components so audio can continue
+  across navigation.
+- Solid 2 specifics: `render` comes from `@solidjs/web`, `jsxImportSource` is
+  `@solidjs/web`, and the Vite plugin is `@solidjs/vite-plugin`.
+
+## Audio licensing
+
+Catalog audio must be royalty-free, Creative Commons, or public domain.
+Attribution and source links should be surfaced in the app or in the track
+metadata.
 
 ## Deployment
 
-Learn more about deploying your application with the [documentations](https://vite.dev/guide/static-deploy.html)
+This project builds to static files with Vite. See the
+[Vite static deployment guide](https://vite.dev/guide/static-deploy.html).
